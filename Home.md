@@ -1,5 +1,5 @@
 # Known Issues
 - strange behavior with ringback tone / early media. dialing some numbers results in GV playing a ringback tone over the early media, whereas dialing other numbers results in a silent audio stream instead of ringing
-    - ignoring the early media and replacing it with a out-of-band 180 Ringing message results in GV terminating the call after ~20s with a 603 media inactivity
+    - using the Dial 'r' option ignores the early media and replaces it with an out-of-band 180 Ringing message, but this results in GV terminating the call after ~20s with a 603 media inactivity
 - intermittent outbound call failure with 403 Forbidden
-- hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog
+- <s>hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog</s> fixed by https://github.com/naf419/asterisk/commit/c8f5ea158ba62b240be9dff7a53347f81f525a52
