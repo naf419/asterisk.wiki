@@ -4,3 +4,11 @@
 - intermittent outbound call failure with 403 Forbidden
 - <s>hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog</s> fixed by https://github.com/naf419/asterisk/commit/c8f5ea158ba62b240be9dff7a53347f81f525a52
 - <s>unregistering fails with 421 Extension Required</s> fixed by https://github.com/naf419/asterisk/commit/beda89029570e601ac08a8729cc4910dfad3c620
+
+## Log 'Errors' to ignore
+- ERROR[13113]: pjproject:0 <?>: icess0x369fba4 ...Error sending STUN request: Network is unreachable
+    - In order to work behind firewalls, SIP uses a protocol named ICE to try to detect your NAT settings automatically by connecting to stun.l.google.com using every local interface it can find (and asking what its external IP is so it can populate the ICE candidate list in the sdp it uses when making an outbound call). Most of the interfaces probably work, but for any one that fails it claims it to be an error. On my machine, its just the ipv6 address being unable to connect.
+- ERROR[7894] ari/config.c: No configured users for ARI
+    - Happens when using the samples configuration out of the box.
+- ERROR[8149] pjproject: sip_msg Header with no vptr encountered!!  Current buffer: ...
+    - asterisk patches pjproject to show this error when a printing an in-memory message header results in no text being printed, in theory to detect bad in-memory headers. However, a 'hide' route header is hidden by design, so it results in no text and you see this 'error' for every almost message being sent.
