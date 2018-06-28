@@ -5,7 +5,7 @@
     - appears to be related to the connection dropping 5-15 seconds after the REGISTER (WARNING[12965] pjproject:                            SSL 6 [SSL_ERROR_ZERO_RETURN] (Read) ret: 0 len: 32000) and the re-REGISTER returning a successful response but not working subsequently.
 - <s>hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog</s> fixed by https://github.com/naf419/asterisk/commit/c8f5ea158ba62b240be9dff7a53347f81f525a52
 - <s>unregistering fails with 421 Extension Required</s> fixed by https://github.com/naf419/asterisk/commit/beda89029570e601ac08a8729cc4910dfad3c620
-- cli register does not add Supported headers, result in failed response code 421 Extension Required
+- cli register does not add Supported headers, resulting in failed response code 421 Extension Required
 
 ## Log 'Errors' to ignore
 - ERROR[13113]: pjproject:0 <?>: icess0x369fba4 ...Error sending STUN request: Network is unreachable
