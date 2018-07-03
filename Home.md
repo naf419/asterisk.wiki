@@ -1,11 +1,11 @@
 # Known Issues
 - strange behavior with ringback tone / early media. dialing some numbers results in GV playing a ringback tone over the early media, whereas dialing other numbers results in a silent audio stream instead of ringing
     - using the Dial 'r' option ignores the early media and replaces it with an out-of-band 180 Ringing message, but this results in GV terminating the call after ~20s with a 603 media inactivity
-- re-registration intermittently drops connection (SSL_ERROR_ZERO_RETURN in log) after ~10 seconds, but immediately re-registers successfully, caused by dns resolution changes when re-registering [diagnosed by dslreports user maxm]
-- <s>intermittent outbound call failure with 403 Forbidded, caused by sending outbound INVITE to different ip than registration when dns changes over time [diagnosed by dslreports user maxm]</s> fixed by https://github.com/asterisk/asterisk/commit/887ea626c645084671a2ea16a5817ce34769976d
-- <s>hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog</s> fixed by https://github.com/naf419/asterisk/commit/c8f5ea158ba62b240be9dff7a53347f81f525a52
-- <s>during graceful shotdown, unregistering fails with 421 Extension Required</s> fixed by https://github.com/naf419/asterisk/commit/beda89029570e601ac08a8729cc4910dfad3c620
-- <s>cli un-register does not add Supported headers, resulting in failed response code 421 Extension Required</s> fixed by https://github.com/naf419/asterisk/commit/8990562e28babd05ab88ee0f56eb912454307e3f
+- re-registration intermittently drops connection (SSL_ERROR_ZERO_RETURN in log) after ~10 seconds, but immediately re-registers successfully, caused by dns resolution changes when re-registering [diagnosed by [maxm](https://github.com/maxmcn)]
+- <s>intermittent outbound call failure with 403 Forbidded, caused by sending outbound INVITE to different ip than registration when dns changes over time [diagnosed by [maxm](https://github.com/maxmcn)]</s> fixed by [887ea626](https://github.com/asterisk/asterisk/commit/887ea626c645084671a2ea16a5817ce34769976d)
+- <s>hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog</s> fixed by [c8f5ea15](https://github.com/naf419/asterisk/commit/c8f5ea158ba62b240be9dff7a53347f81f525a52)
+- <s>during graceful shotdown, unregistering fails with 421 Extension Required</s> fixed by [beda8902](https://github.com/naf419/asterisk/commit/beda89029570e601ac08a8729cc4910dfad3c620)
+- <s>cli un-register does not add Supported headers, resulting in failed response code 421 Extension Required</s> fixed by [8990562e](https://github.com/naf419/asterisk/commit/8990562e28babd05ab88ee0f56eb912454307e3f)
 
 ## Log 'Errors' to ignore
 - ERROR[13113]: pjproject:0 <?>: icess0x369fba4 ...Error sending STUN request: Network is unreachable
