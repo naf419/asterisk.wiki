@@ -1,7 +1,7 @@
 # Known Issues
 - strange behavior with ringback tone / early media. dialing some numbers results in GV playing a ringback tone over the early media, whereas dialing other numbers results in a silent audio stream instead of ringing
     - using the Dial 'r' option ignores the early media and replaces it with an out-of-band 180 Ringing message, but this results in GV terminating the call after ~20s with a 603 media inactivity
-- re-registration intermittently drops connection (SSL_ERROR_ZERO_RETURN in log) after ~10 seconds, but immediately re-register successfully, caused by dns resolution differences when re-registering [diagnosed by dslreports user maxm]
+- re-registration intermittently drops connection (SSL_ERROR_ZERO_RETURN in log) after ~10 seconds, but immediately re-registers successfully, caused by dns resolution changes when re-registering [diagnosed by dslreports user maxm]
 - <s>intermittent outbound call failure with 403 Forbidded, caused by sending outbound INVITE to different ip than registration when dns changes over time [diagnosed by dslreports user maxm]</s> fixed by https://github.com/asterisk/asterisk/commit/887ea626c645084671a2ea16a5817ce34769976d
 - <s>hanging up (without answering?) doesnt work: CANCEL messages gets a response of 481 Unknown Dialog</s> fixed by https://github.com/naf419/asterisk/commit/c8f5ea158ba62b240be9dff7a53347f81f525a52
 - <s>during graceful shotdown, unregistering fails with 421 Extension Required</s> fixed by https://github.com/naf419/asterisk/commit/beda89029570e601ac08a8729cc4910dfad3c620
