@@ -17,4 +17,4 @@
 - ERROR[7894] ari/config.c: No configured users for ARI
     - Happens when using the samples configuration out of the box.
 - ERROR[8149] pjproject: sip_msg Header with no vptr encountered!!  Current buffer: ...
-    - asterisk patches pjproject to show this error when a printing an in-memory message header results in no text being printed, in theory to detect bad in-memory headers. However, a 'hide' route header is hidden by design, so it results in no text and you see this 'error' for every almost message being sent.
+    - asterisk patches pjproject to show this error when a printing an in-memory message header results in no text being printed, in theory to detect bad in-memory headers. However, a 'hide' route header is hidden by design, so it results in no text and you see this 'error' for almost every message being sent.
