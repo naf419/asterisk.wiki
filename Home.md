@@ -1,7 +1,8 @@
 # Known Issues
 - strange behavior with ringback tone / early media. dialing some numbers results in GV playing a ringback tone over the early media, whereas dialing other numbers results in a silent audio stream instead of ringing
+    - possibly the numbers that dont ring are other google voice / project fi numbers?
     - using the Dial 'r' option ignores the early media and replaces it with an out-of-band 180 Ringing message, but this results in GV terminating the call after ~20s with a 603 media inactivity
-- re-registration intermittently drops connection (SSL_ERROR_ZERO_RETURN in log) after ~10 seconds, but immediately re-registers successfully, caused by dns resolution changes when re-registering [diagnosed by [maxm](https://github.com/maxmcn)]
+- <s>re-registration intermittently drops connection (SSL_ERROR_ZERO_RETURN in log) after ~10 seconds, but immediately re-registers successfully, caused by dns resolution changes when re-registering [diagnosed by [maxm](https://github.com/maxmcn)]</s> obe as of [e835e2f5](https://github.com/asterisk/asterisk/commit/e835e2f57f277d0f75fd73df5ddb485f6d2d884b)
 - <s>after [e835e2f5](https://github.com/asterisk/asterisk/commit/e835e2f57f277d0f75fd73df5ddb485f6d2d884b), un-registering doesn't work because a new connection is created (this prevents clean shutdown)</s> fixed by [924769f3](https://github.com/asterisk/asterisk/commit/924769f3be90ad8010420a603bf8e775227449db)
 - <s>multiple trunks</s> fixed by [e835e2f5](https://github.com/asterisk/asterisk/commit/e835e2f57f277d0f75fd73df5ddb485f6d2d884b)
     - <s>currently only two trunks are possible, due to the way pjsip automatically re-uses an existing connection if one is already connected to the same resolved ip address</s>
