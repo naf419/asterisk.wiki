@@ -14,7 +14,7 @@
 
 ## Errors that require action
 - WARNING[22501]: pjproject:0 <?>: SSL STATUS_FROM_SSL_ERR (connecting): Level: 0 err: <336151598> <SSL routines-ssl3_read_bytes-tlsv1 alert protocol version> len: 0
-    - Need to upgrade openssl to >1.1.0
+    - Need to upgrade openssl. verified working against openssl 1.0.2o and 1.1.0h.
 
 ## Log 'Errors' to ignore
 - ERROR[13113]: pjproject:0 <?>: icess0x369fba4 ...Error sending STUN request: Network is unreachable
