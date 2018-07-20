@@ -13,7 +13,7 @@
 - <s>cli un-register does not add Supported headers, resulting in failed response code 421 Extension Required</s> fixed by [8990562e](https://github.com/naf419/asterisk/commit/8990562e28babd05ab88ee0f56eb912454307e3f)
 
 ## Errors that require action
-- WARNING[22501]: pjproject:0 <?>: SSL STATUS_FROM_SSL_ERR (connecting): Level: 0 err: <336151598> <SSL routines-ssl3_read_bytes-tlsv1 alert protocol version> len: 0
+- WARNING[22501]: pjproject:0 <?>: SSL STATUS_FROM_SSL_ERR (connecting): Level: 0 err: <336151598> &lbrack;SSL routines-ssl3_read_bytes-tlsv1 alert protocol version&rbrack; len: 0
     - Need to upgrade openssl. verified working against openssl 1.0.2o and 1.1.0h.
 
 ## Log 'Errors' to ignore
